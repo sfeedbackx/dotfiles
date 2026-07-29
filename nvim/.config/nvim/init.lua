@@ -1,5 +1,6 @@
 require("sets")
 require("keybinds")
+require("float_terminal")
 
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`

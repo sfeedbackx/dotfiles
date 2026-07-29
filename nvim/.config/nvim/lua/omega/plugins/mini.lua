@@ -18,5 +18,14 @@ return { -- Collection of various small independent plugins/modules
 
 		-- ... and there is more!
 		--  Check out: https://github.com/echasnovski/mini.nvim
+		--
+		require("mini.pairs").setup()
+		require("mini.comment").setup({})
+		require("mini.cursorword").setup({
+			delay = 100,
+		})
+		require("mini.trailspace").setup({
+			only_in_normal_buffers = true,
+		})
 	end,
 }

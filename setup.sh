@@ -1,13 +1,12 @@
 #!/bin/bash
 
-# ZSH Configuration Setup Script
-# This script installs all dependencies required for the zsh configuration
+# Dotfiles Setup Script
 
-echo "🚀 Setting up ZSH configuration..."
+echo "Setting up dotfiles..."
 
 # Check if running as root
 if [[ $EUID -eq 0 ]]; then
-   echo "❌ This script should not be run as root"
+   echo "This script should not be run as root"
    exit 1
 fi
 
@@ -28,11 +27,86 @@ install_package() {
     elif command_exists brew; then
         brew install "$package"
     else
-        echo "❌ Unsupported package manager. Please install $package manually."
+        echo "Unsupported package manager. Please install $package manually."
     fi
 }
 
-echo "📦 Installing ZSH dependencies..."
+install_packages() {
+    local packages=("$@")
+    for pkg in "${packages[@]}"; do
+        if pacman -Qi "$pkg" >/dev/null 2>&1; then
+            echo "  $pkg already installed"
+        else
+            echo "  Installing $pkg..."
+            sudo pacman -S --noconfirm "$pkg"
+        fi
+    done
+}
+
+# ============================================================
+# HYPRLAND
+# ============================================================
+echo ""
+echo "Installing Hyprland & core..."
+
+HYPRLAND_PKGS=(
+    hyprland
+    hyprpaper
+    hyprlock
+    hypridle
+    xdg-desktop-portal-hyprland
+    uwsm
+)
+install_packages "${HYPRLAND_PKGS[@]}"
+
+echo ""
+echo "Installing status bar & notifications..."
+
+BAR_PKGS=(
+    waybar
+    swaync
+    wofi
+    cliphist
+)
+install_packages "${BAR_PKGS[@]}"
+
+echo ""
+echo "Installing utilities..."
+
+UTIL_PKGS=(
+    jq
+    slurp
+    grim
+    hyprshot
+    wl-clipboard
+    playerctl
+    brightnessctl
+    xdg-utils
+    tesseract
+    tesseract-data-eng
+    network-manager-applet
+    polkit-gnome
+)
+install_packages "${UTIL_PKGS[@]}"
+
+echo ""
+echo "Installing apps..."
+
+APP_PKGS=(
+    kitty
+    nautilus
+    btop
+    impala
+    bluetui
+    wiremix
+)
+install_packages "${APP_PKGS[@]}"
+
+# ============================================================
+# ZSH
+# ============================================================
+echo ""
+echo "Installing ZSH dependencies..."
 
 # Install ZSH if not present
 if ! command_exists zsh; then
@@ -70,10 +144,8 @@ if [ ! -d "$HOME/.oh-my-zsh/custom/plugins/zsh-autocomplete" ]; then
     git clone https://github.com/marlonrichert/zsh-autocomplete.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autocomplete
 fi
 
-
-
-
-
-echo "✅ ZSH setup complete!"
-echo "🔧 Next steps:"
-echo "1. Restart your terminal or run: source ~/.zshrc"
+echo ""
+echo "Setup complete!"
+echo "Next steps:"
+echo "  1. Restart your terminal or run: source ~/.zshrc"
+echo "  2. Reload Hyprland: SUPER + SHIFT + R"

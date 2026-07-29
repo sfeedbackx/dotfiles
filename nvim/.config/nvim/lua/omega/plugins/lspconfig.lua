@@ -233,17 +233,6 @@ return {
 						},
 					},
 				},
-				dartls = {
-					cmd = { vim.fn.expand("~/flutter/bin/dart"), "language-server", "--protocol=lsp" },
-					settings = {
-						dart = {
-							showTodos = true,
-							completeFunctionCalls = true,
-							analysisExcludedFolders = { vim.fn.expand("$HOME/.pub-cache") },
-							updateImportsOnRename = true,
-						},
-					},
-				},
 			}
 
 			-- Ensure the servers and tools above are installed
@@ -261,9 +250,6 @@ return {
 			-- for you, so that they are available from within Neovim.
 			local ensure_installed = vim.tbl_keys(servers or {})
 
-			ensure_installed = vim.tbl_filter(function(name)
-				return name ~= "dartls"
-			end, ensure_installed)
 			vim.list_extend(ensure_installed, {
 				"stylua", -- Used to format Lua code
 			})
@@ -286,12 +272,6 @@ return {
 					end,
 				},
 			})
-			-- Set up dartls directly (not via Mason)
-			local dartls_config = servers["dartls"] or {}
-			dartls_config.capabilities =
-				vim.tbl_deep_extend("force", {}, capabilities, dartls_config.capabilities or {})
-			vim.lsp.config("dartls", dartls_config)
-			vim.lsp.enable("dartls")
 		end,
 	},
 	{ "mfussenegger/nvim-jdtls" },

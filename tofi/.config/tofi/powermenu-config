@@ -16,6 +16,6 @@ num-results = 9
 # hide-cursor = true
 width = 640
 height = 350
-font = Cantarell
+font = JetBrainsMono Nerd Font
 font-variations = "wght 600"
 font-size = 18

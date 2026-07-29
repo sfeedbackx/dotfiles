@@ -114,7 +114,7 @@ extract() {
     fi
 }
 source <(fzf --zsh)
-fastfetch
+#fastfetch
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -141,3 +141,10 @@ alias windows="looking-glass-client -C ~/.config/looking-glass/main.ini"
 alias nvidia-status='echo "NVIDIA Dedicated Graphics" | grep "NVIDIA" && lspci -nnk | grep "NVIDIA Corporation" -A 2 | grep "Kernel driver in use" && echo "Enable and disable the dedicated NVIDIA GPU with nvidia-enable and nvidia-disable"'
 alias nvidia-enable='sudo virsh nodedev-reattach pci_0000_01_00_0 && echo "GPU reattached (now host ready)" && sudo rmmod vfio_pci vfio_pci_core vfio_iommu_type1 && echo "VFIO drivers removed" && sudo modprobe -i nvidia_modeset nvidia_uvm nvidia && echo "NVIDIA drivers added" && echo "COMPLETED!"'
 alias nvidia-disable='sudo rmmod nvidia_modeset nvidia_uvm nvidia && echo "NVIDIA drivers removed";  sudo modprobe -i vfio_pci vfio_pci_core vfio_iommu_type1 && echo "VFIO drivers added" ; sudo virsh nodedev-detach pci_0000_01_00_0 && echo "GPU detached (now vfio ready)" && echo "COMPLETED!"'
+alias nvidia-enable-v2='sudo virsh nodedev-reattach pci_0000_01_00_0 && \
+  sudo rmmod vfio_pci vfio_pci_core vfio_iommu_type1 && \
+  sudo modprobe nvidia nvidia_uvm nvidia_modeset && \
+  sudo modprobe nvidia-drm modeset=1 && \
+  echo "COMPLETED! Now restart Hyprland."'
+export PATH=/opt/cuda/bin:$PATH
+export LD_LIBRARY_PATH=/opt/cuda/lib64:$LD_LIBRARY_PATH

@@ -79,7 +79,7 @@ return {
 		}
 		vim.keymap.set("n", "<leader>lr", function()
 			vim.diagnostic.reset()
-			vim.cmd("LspRestart")
+			vim.cmd("lsp restart")
 		end, { desc = "clear lint" })
 
 		vim.keymap.set("n", "<leader>la", function()

@@ -1,0 +1,8 @@
+#!/bin/bash
+
+DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+
+APP_ID="org.omega.$(basename "$1")"
+LAUNCH_COMMAND="$DIR/omega-launch-tui $@"
+
+exec "$DIR/omega-launch-or-focus" "$APP_ID" "$LAUNCH_COMMAND"
