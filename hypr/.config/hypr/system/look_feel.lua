@@ -17,7 +17,7 @@ hl.config({
         resize_on_border = true,
 
         gaps_in  = 4,
-        gaps_out = 8,
+        gaps_out = 4,
 
         layout = "dwindle",
 

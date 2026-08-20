@@ -12,7 +12,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 hl.bind(mainMod .. " + return",        hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C",             hl.dsp.window.close())
 -- uwsm session: use `uwsm stop` instead of the raw `exit` dispatcher
-hl.bind(mainMod .. " + M",             hl.dsp.exec_cmd("uwsm stop"))
+hl.bind(mainMod .. " + M",             hl.dsp.exit())
 hl.bind(mainMod .. " + X",             hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + E",             hl.dsp.exec_cmd("~/.local/bin/wofi-emoji"))
 hl.bind(mainMod .. " + V",             hl.dsp.exec_cmd("~/.local/bin/wofi-clip"))
