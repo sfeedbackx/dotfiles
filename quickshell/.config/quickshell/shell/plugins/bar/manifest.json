@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "bar.engine",
+  "name": "Bar",
+  "version": "1.0.0",
+  "description": "Status bar with widgets",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  }
+}

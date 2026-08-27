@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "bar.power",
+  "name": "Power",
+  "version": "1.0.0",
+  "description": "Battery, power profile, and system stats",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Power",
+    "description": "Battery, power profile, and system stats",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

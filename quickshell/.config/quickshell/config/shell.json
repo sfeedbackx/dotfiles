@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "bar": {
+    "position": "top",
+    "transparent": false,
+    "centerAnchor": "bar.clock",
+    "layout": {
+      "left": [
+        {
+          "id": "bar.workspaces"
+        }
+      ],
+      "center": [
+        {
+          "id": "bar.clock",
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "verticalFormat": "HH\n—\nmm"
+        },
+        {
+          "id": "bar.keyboard-layout"
+        }
+      ],
+      "right": [
+        {
+          "id": "bar.tray"
+        },
+        {
+          "id": "bar.bluetooth"
+        },
+        {
+          "id": "bar.network"
+        },
+        {
+          "id": "bar.audio"
+        },
+        {
+          "id": "bar.power"
+        }
+      ]
+    }
+  },
+  "plugins": []
+}

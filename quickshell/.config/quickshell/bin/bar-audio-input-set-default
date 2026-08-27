@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# bar:summary=Set the default audio input and move active streams
+# bar:args=<node-id> <source-name>
+# bar:examples=bar audio input set default 43 alsa_input.pci-0000_00_1f.3.analog-stereo
+
+node_id=${1:-}
+source_name=${2:-}
+
+if [[ -z $node_id || -z $source_name ]]; then
+  echo "Usage: bar-audio-input-set-default <node-id> <source-name>" >&2
+  exit 1
+fi
+
+wpctl set-default "$node_id" 2>/dev/null || true
+pactl set-default-source "$source_name" 2>/dev/null || true
+
+pactl list short source-outputs 2>/dev/null | awk '{ print $1 }' | while read -r output; do
+  [[ -n $output ]] && pactl move-source-output "$output" "$source_name" 2>/dev/null || true
+done
+
+# Verify the switch took. WirePlumber accepts the configured default but
+# refuses to activate a source whose port reports "not available" (jack
+# detection), silently keeping the previous default. Report that as failure
+# so callers can surface it instead of appearing to do nothing.
+sleep 1
+if [[ $(pactl get-default-source 2>/dev/null) != "$source_name" ]]; then
+  echo "Error: could not switch input to $source_name (device may be unavailable)." >&2
+  exit 3
+fi

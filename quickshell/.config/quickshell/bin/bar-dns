@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# bar:summary=Show or set DNS servers on the active connection
+# bar:group=network
+# bar:args=[DHCP|Cloudflare|Google|Custom]
+
+# nmcli-based DNS switcher for the network panel. Applies per-connection
+# through NetworkManager, so no sudoers/pkexec plumbing is required. "Custom"
+# is not supported here; it prints a hint instead.
+
+set -euo pipefail
+
+CLOUDFLARE="1.1.1.1 1.0.0.1"
+GOOGLE="8.8.8.8 8.8.4.4"
+
+active_profile() {
+  LC_ALL=C nmcli -e no -g GENERAL.CONNECTION device show \
+    "$(ip route get 1.1.1.1 2>/dev/null | awk '{for (i = 1; i <= NF; i++) if ($i == "dev") {print $(i + 1); exit}}')" \
+    2>/dev/null | head -n 1
+}
+
+dns_servers() {
+  local profile=$1
+  LC_ALL=C nmcli -g ipv4.dns connection show "$profile" 2>/dev/null
+}
+
+name_for_servers() {
+  case "$1" in
+    "") echo "DHCP" ;;
+    "$CLOUDFLARE") echo "Cloudflare" ;;
+    "$GOOGLE") echo "Google" ;;
+    *) echo "Custom" ;;
+  esac
+}
+
+servers_for_name() {
+  case "$1" in
+    Cloudflare) echo "$CLOUDFLARE" ;;
+    Google) echo "$GOOGLE" ;;
+    DHCP) echo "" ;;
+    *) return 1 ;;
+  esac
+}
+
+profile=$(active_profile)
+if [[ -z $profile || $profile == "--" ]]; then
+  echo "Error: no active network connection." >&2
+  exit 1
+fi
+
+if (($# == 0)); then
+  name_for_servers "$(dns_servers "$profile")"
+  exit 0
+fi
+
+requested=${1:-}
+servers=$(servers_for_name "$requested") || {
+  echo "Custom DNS is not supported by this panel helper; set it with nmcli:" >&2
+  echo "  nmcli connection modify '$profile' ipv4.dns '<servers>'" >&2
+  exit 1
+}
+
+nmcli connection modify "$profile" ipv4.dns "$servers" >/dev/null
+
+# DNS changes only apply once the connection reactivates.
+nmcli connection up "$profile" >/dev/null 2>&1

@@ -1,0 +1,18 @@
+prev=($(head -1 /proc/stat | awk '{print $2,$3,$4,$5,$6,$7,$8,$9}'))
+sleep 1
+curr=($(head -1 /proc/stat | awk '{print $2,$3,$4,$5,$6,$7,$8,$9}'))
+
+prev_idle=$((prev[3] + prev[4]))
+curr_idle=$((curr[3] + curr[4]))
+
+prev_total=0
+for v in "${prev[@]}"; do prev_total=$((prev_total + v)); done
+curr_total=0
+for v in "${curr[@]}"; do curr_total=$((curr_total + v)); done
+
+diff_total=$((curr_total - prev_total))
+diff_idle=$((curr_idle - prev_idle))
+
+cpu_usage=$(awk -v d="$diff_total" -v i="$diff_idle" 'BEGIN { printf "%.0f%%", (d > 0) ? (1 - i/d) * 100 : 0 }')
+
+echo -n "$cpu_usage"
