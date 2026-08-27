@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "bar.keyboard-layout",
+  "name": "Keyboard layout",
+  "version": "1.0.0",
+  "description": "Current xkb layout, click cycles",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "KeyboardLayout.qml"
+  },
+  "barWidget": {
+    "displayName": "Keyboard layout",
+    "description": "Current xkb layout, click cycles",
+    "category": "Compositor",
+    "allowMultiple": false
+  }
+}

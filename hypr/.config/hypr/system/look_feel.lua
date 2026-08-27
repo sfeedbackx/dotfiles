@@ -27,8 +27,8 @@ hl.config({
 
     -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration
     decoration = {
-        rounding       = 10,
-        rounding_power = 2,
+        --rounding       = 10,
+        --rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
@@ -92,6 +92,32 @@ hl.config({
 hl.config({
     master = {
         new_status = "master",
+    },
+})
+
+-- Tab bar (groupbar) styling using theme colors
+-- See https://wiki.hypr.land/Configuring/Variables/#groupbar
+hl.config({
+    group = {
+        groupbar = {
+            enabled = true,
+            font_size = 14,
+            gradients = true, -- fills the whole tab rectangle with col.active/col.inactive
+            height = 18,
+            indicator_height = 0, -- 0 removes the separate bottom border strip
+            render_titles = true,
+            blur = false,
+            col = {
+                active          = "rgba(" .. c.blue_alpha .. "ff)",  -- blue fill of the focused tab
+                inactive        = "rgba(" .. c.base_alpha .. "ff)",  -- background of unfocused tabs
+                locked_active   = "rgba(" .. c.green_alpha .. "ff)", -- when group is locked
+                locked_inactive = "rgba(45475aff)",                  -- surface1
+            },
+
+            -- tab title text colors
+            text_color          = "rgba(" .. c.base_alpha .. "ff)", -- active tab's title text (dark, contrasts blue)
+            text_color_inactive = "rgba(" .. c.text_alpha .. "ff)", -- inactive tabs' title text (light)
+        },
     },
 })
 

@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# bar:summary=Set the power profile
+# bar:group=power
+# bar:args=[ac|battery] <profile>
+
+# Applies the profile immediately; no separate profile is remembered per
+# AC/battery state -- the panel always passes an explicit profile.
+
+set -euo pipefail
+
+usage() {
+  echo "Usage: bar-powerprofiles-set [ac|battery] <profile>" >&2
+  exit 2
+}
+
+case $# in
+  1) profile=$1 ;;
+  2) profile=$2 ;;
+  *) usage ;;
+esac
+
+mapfile -t profiles < <(bar-powerprofiles-list)
+
+available=false
+for candidate in "${profiles[@]}"; do
+  [[ $candidate == "$profile" ]] && available=true
+done
+
+$available || {
+  echo "Power profile is not available: $profile" >&2
+  exit 1
+}
+
+exec powerprofilesctl set "$profile"

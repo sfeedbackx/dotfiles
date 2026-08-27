@@ -3,8 +3,8 @@
 
 -- Programs
 local terminal    = "kitty"
-local fileManager = "nautilus"
-local menu        = "wofi --show drun"
+local fileManager = "thunar"
+local menu        = "rofi -show drun"
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -15,8 +15,8 @@ hl.bind(mainMod .. " + C",             hl.dsp.window.close())
 hl.bind(mainMod .. " + M",             hl.dsp.exit())
 hl.bind(mainMod .. " + X",             hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + E",             hl.dsp.exec_cmd("~/.local/bin/wofi-emoji"))
-hl.bind(mainMod .. " + V",             hl.dsp.exec_cmd("~/.local/bin/wofi-clip"))
-hl.bind(mainMod .. " + P",             hl.dsp.exec_cmd("~/.local/bin/powermenu"))
+hl.bind(mainMod .. " + V",             hl.dsp.exec_cmd("~/.local/bin/rofi-clip"))
+hl.bind(mainMod .. " + P",             hl.dsp.exec_cmd("rofi -show power-menu -modi power-menu:~/.local/bin/rofi-power-menu"))
 hl.bind(mainMod .. " + space",         hl.dsp.exec_cmd(menu))
 
 -- hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
@@ -25,7 +25,7 @@ hl.bind(mainMod .. " + SHIFT + R",     hl.dsp.exec_cmd("hyprctl reload"))
 
 hl.bind(mainMod .. " + SHIFT + O",     hl.dsp.exec_cmd("~/.local/bin/disableidle"))
 hl.bind(mainMod .. " + O",             hl.dsp.exec_cmd("~/.local/bin/enableidle"))
-hl.bind(mainMod .. " + SHIFT + L",     hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + ALT + L",     hl.dsp.exec_cmd("hyprlock"))
 
 hl.bind("Print",                       hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind("CTRL + Print",                hl.dsp.exec_cmd("hyprshot -m region"))
@@ -38,8 +38,8 @@ hl.bind(mainMod .. " + F",             hl.dsp.window.fullscreen()) -- dwindle
 -- hl.bind(mainMod .. " + W", hl.dsp.group.toggle()) -- dwindle
 hl.bind(mainMod .. " + SHIFT + V",     hl.dsp.window.float({ action = "toggle" }))
 
-hl.bind(mainMod .. " + SHIFT + W",     hl.dsp.exec_cmd("pkill waybar; waybar & disown"))
-hl.bind(mainMod .. " + SHIFT + K",     hl.dsp.exec_cmd("pkill waybar"))
+hl.bind(mainMod .. " + SHIFT + W",     hl.dsp.exec_cmd("pkill quickshell ; ~/.config/quickshell/run.sh & disown"))
+--hl.bind(mainMod .. " + SHIFT + K",     hl.dsp.exec_cmd("pkill waybar"))
 
 -- App shortcuts
 hl.bind(mainMod .. " + SHIFT + B",     hl.dsp.exec_cmd("~/.local/bin/omega-launch-browser"))
@@ -92,7 +92,7 @@ hl.bind(mainMod .. " + W",             hl.dsp.workspace.toggle_special("")) -- d
 hl.bind(mainMod .. " + SHIFT + C",     hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + N",             hl.dsp.workspace.toggle_special("notes"))
 hl.bind(mainMod .. " + SHIFT + N",     hl.dsp.window.move({ workspace = "special:notes" }))
-hl.bind(mainMod .. " + SHIFT + H",     hl.dsp.workspace.toggle_special("chat"))
+--hl.bind(mainMod .. " + SHIFT + H",     hl.dsp.workspace.toggle_special("chat"))
 hl.bind(mainMod .. " + ALT + H",       hl.dsp.window.move({ workspace = "special:chat" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
@@ -119,3 +119,23 @@ hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd("playerctl previous"),   { lock
 
 -- Global binds
 hl.bind("SUPER + F6",            hl.dsp.pass({ window = "class:^discord$" }))
+
+-- Turn the active window into/out of a tabbed group
+hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
+
+-- Cycle between tabs in the current group
+hl.bind(mainMod .. " + S", hl.dsp.group.next())
+hl.bind(mainMod .. " + Q", hl.dsp.group.prev())
+
+-- Move the focused window into a group in a given direction
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ into_group = "l" }))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ into_group = "r" }))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ into_group = "u" }))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ into_group = "d" }))
+
+-- Pull the focused window back out of its group
+hl.bind(mainMod .. " + SHIFT + O", hl.dsp.window.move({ out_of_group = true }))
+
+-- Lock a group so new windows don't get auto-absorbed into it
+hl.bind(mainMod .. " +SHIFT + G", hl.dsp.group.lock())
+

@@ -1,0 +1,8 @@
+#!/bin/sh
+
+mem_total_kb=$(awk '/MemTotal:/ { print $2 }' /proc/meminfo)
+mem_avail_kb=$(awk '/MemAvailable:/ { print $2 }' /proc/meminfo)
+
+used_gb=$(awk -v t="$mem_total_kb" -v a="$mem_avail_kb" 'BEGIN { printf "%.1f", (t-a)/1024/1024 }')
+
+echo "${used_gb}G"

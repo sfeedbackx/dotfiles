@@ -17,4 +17,4 @@ require("rules.shell")
 
 -- DMS / Matugen generated colors (overrides the mocha defaults above).
 -- Remove this require to use the static palette from colors.lua.
-pcall(require, "dms.colors")
+--pcall(require, "dms.colors")

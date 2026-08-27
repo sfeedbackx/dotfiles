@@ -1,0 +1,13 @@
+#!/bin/sh
+
+out=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)
+
+case "$out" in
+    *MUTED*) muted=" M" ;;
+    *) muted="" ;;
+esac
+
+level=$(printf '%s' "$out" | awk '{printf "%d", $2 * 100}')
+[ -z "$level" ] && level=0
+
+echo "${level}${muted}"

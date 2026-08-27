@@ -14,6 +14,12 @@ vim.keymap.set("n", "<leader>zig", "<cmd>LspRestart<cr>")
 -- greatest remap ever
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
+-- buffer resize
+vim.keymap.set("n", "<leader>>", "<cmd>vertical resize +5<CR>", { desc = "Widen window" })
+vim.keymap.set("n", "<leader><", "<cmd>vertical resize -5<CR>", { desc = "Narrow window" })
+vim.keymap.set("n", "<leader>+", "<cmd>resize +5<CR>", { desc = "Increase height" })
+vim.keymap.set("n", "<leader>-", "<cmd>resize -5<CR>", { desc = "Decrease height" })
+
 -- next greatest remap ever : asbjornHaland
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])

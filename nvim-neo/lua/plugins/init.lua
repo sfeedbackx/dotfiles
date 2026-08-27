@@ -1,8 +1,11 @@
 require("plugins.colorscheme")
+require("plugins.mini")
 require("plugins.lspconfig")
 require("plugins.blink")
 require("plugins.telescope")
 require("plugins.treesitter")
 require("plugins.lualine")
 require("plugins.format")
+require("plugins.lint")
+require("plugins.compilemode")
 
